@@ -92,6 +92,21 @@
       info.parentNode.insertBefore(p, info);
     }
 
+    /* the Christmas film in the hero instead of the usual one */
+    const vid = document.querySelector('.hero-video');
+    if (vid && !vid.dataset.xmas) {
+      vid.dataset.xmas = '1';
+      vid.poster = 'assets/img/hero-xmas-poster.jpg';
+      const media = document.querySelector('.hero-media');
+      if (media) media.style.backgroundImage = "url('assets/img/hero-xmas-poster.jpg')";
+      const srcs = vid.querySelectorAll('source');
+      if (srcs[0]) srcs[0].src = 'assets/video/hero-xmas-720-vp9.mp4';
+      if (srcs[1]) srcs[1].src = 'assets/video/hero-xmas-720.mp4';
+      vid.load();
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+
     /* snow over the hero, and a few flakes in the dark menu bar */
     if (still) return;
     snow(document.querySelector('.hero'), 9000, 110);
